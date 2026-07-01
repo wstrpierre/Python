@@ -1,17 +1,21 @@
-def solve(data):
-    equations = [(int(row.split(': ')[0]), [*map(int, row.split(': ')[1].split())]) for row in data.splitlines()]
-
-    def match(tgt, vals):
-        if len(vals) == 1:
-            return vals[0] == tgt
+def match(y, v):
+    *v, x = v
+    if v:
+        if str(y).endswith(str(x)) and match(int(f'0{y}'.removesuffix(str(x))), v):
+            return True
+        elif not y % x and match(y // x, v):
+            return True
+        elif y > x and match(y - x, v):
+            return True
         else:
-            return max(
-                match(tgt, [vals[0] + vals[1], *vals[2:]]),
-                match(tgt, [vals[0] * vals[1], *vals[2:]]),
-                match(tgt, [int(f'{vals[0]}{vals[1]}'), *vals[2:]])
-            )
+            return False
+    else:
+        return x == y
 
-    return sum(match(tgt, vals) * tgt for tgt, vals in equations)
+
+def solve(data):
+    equations = [map(int, row.split()) for row in data.replace(':', '').splitlines()]
+    return sum(match(tgt, vals) * tgt for tgt, *vals in equations)
 
 
 DATA0 = '''190: 10 19

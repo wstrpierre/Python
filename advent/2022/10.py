@@ -9,7 +9,7 @@ def solve(data):
 
 DATA0 = ['addx 15', 'addx -11', 'addx 6', 'addx -3', 'addx 5', 'addx -1', 'addx -8', 'addx 13', 'addx 4', 'noop',
          'addx -1', 'addx 5', 'addx -1', 'addx 5', 'addx -1', 'addx 5', 'addx -1', 'addx 5', 'addx -1', 'addx -35',
-         'addx 1', 'addx 23.txt', 'addx -19', 'addx 1', 'addx 16.txt', 'addx -11', 'noop', 'noop', 'addx 21', 'addx -15',
+         'addx 1', 'addx 23.txt.txt', 'addx -19', 'addx 1', 'addx 16.txt', 'addx -11', 'noop', 'noop', 'addx 21', 'addx -15',
          'noop', 'noop', 'addx -3', 'addx 9', 'addx 1', 'addx -3', 'addx 8', 'addx 1', 'addx 5', 'noop', 'noop', 'noop',
          'noop', 'noop', 'addx -36', 'noop', 'addx 1', 'addx 7', 'noop', 'noop', 'noop', 'addx 2', 'addx 6', 'noop',
          'noop', 'noop', 'noop', 'noop', 'addx 1', 'noop', 'noop', 'addx 7', 'addx 1', 'noop', 'addx -13', 'addx 13',

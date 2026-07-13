@@ -40,3 +40,16 @@ RATES = {
     'ECBDFR': ('ECB Deposit Facility Rate', 'EU', 'EUR'),
     'IUDSOIA': ('SONIA', 'GB', 'GBP'),
 }
+
+# Universe of MerQube indices: MerQube ticker -> (name, region, currency, kind, base_ticker).
+# kind is 'base' (multi-constituent Base Index) or 'vt' (vol-target index built on a base index);
+# base_ticker is the MERQUBE_INDICES key of the base index a 'vt' entry is built on (None for 'base').
+# Source is manually downloaded CSV exports (data/merqube/levels/) -- no API key configured yet.
+MERQUBE_INDICES = {
+    'MQFDDABB': ('MerQube Diversified Alternative Funds ER Index (USD) Base Index', 'US', 'USD',
+                 'base', None),
+    'MQFDDA35': ('MerQube Diversified Alternative Funds 3.50% ER Index (USD)', 'US', 'USD',
+                 'vt', 'MQFDDABB'),
+    # No parameter document available yet for MQFDDIBB; name is a placeholder pending confirmation.
+    'MQFDDIBB': ('MerQube MQFDDIBB Base Index (name unconfirmed)', 'US', 'USD', 'base', None),
+}

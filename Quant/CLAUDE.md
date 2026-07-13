@@ -13,17 +13,17 @@ Note: the enclosing git repository (`../`) is shared with a sibling `advent/` di
 
 ## Commands
 
-Uses a local venv at `.venv` (Python 3.10). Setup:
+Uses the system Python (python.org framework install, 3.14) directly — no venv, per user preference. Setup:
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+pip3 install -e ".[dev]"
 ```
 
-- Update index levels (incremental): `.venv/bin/python -m quant.pipelines.eod_indices`
-- Update rate fixings (incremental): `.venv/bin/python -m quant.pipelines.eod_rates`
+- Update index levels (incremental): `python3 -m quant.pipelines.eod_indices`
+- Update rate fixings (incremental): `python3 -m quant.pipelines.eod_rates`
 - Full backfill from START_DATE: add `--full` to either pipeline
 - Subsets: `eod_indices --tickers ^GSPC ^N225` / `eod_rates --series DGS10 SOFR`
-- Tests: `.venv/bin/pytest` (single test: `.venv/bin/pytest tests/test_eod_indices.py::test_name`)
+- Tests: `python3 -m pytest` (single test: `python3 -m pytest tests/test_eod_indices.py::test_name`)
 
 ## Architecture
 

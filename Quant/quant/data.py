@@ -96,3 +96,8 @@ def load_instruments(con=None):
     """Universe metadata (indices and rate series), indexed by ticker."""
     return _query('SELECT ticker, name, region, currency FROM instruments ORDER BY ticker',
                   [], con).set_index('ticker')
+
+if __name__ == '__main__':
+    index = 'CSEANEFE'
+
+    print(load_index_levels([index]))
